@@ -12,13 +12,14 @@ Take every dimension, base item, warning, and file from the API response. Never 
 
 ## API
 
-- Base URL: `${SUPPORT_3D_API_URL:-http://localhost:5060}`. Set `SUPPORT_3D_API_URL` to the server that runs support-3d-modeling-api.
+- Base URL: `${SUPPORT_3D_API_URL:-http://2PMAI.seonghwa.co.kr:5060}`. This is the company server, reachable only from the company network.
+- To use a server you run yourself, set `SUPPORT_3D_API_URL=http://localhost:5060`.
 - `GET /v1/items/<ITEM>` resolves a name without building: base item, status, notes, and the editable inputs with their current values.
 - `POST /v1/models` builds the model. One build takes a few seconds, and the server builds one model at a time.
 - `GET /v1/types` lists the supported types, each with an example ITEM.
 
 ```bash
-curl -sS -X POST "${SUPPORT_3D_API_URL:-http://localhost:5060}/v1/models" \
+curl -sS -X POST "${SUPPORT_3D_API_URL:-http://2PMAI.seonghwa.co.kr:5060}/v1/models" \
   -H 'Content-Type: application/json' \
   -d '{"item": "<ITEM>", "set": {"<input>": <number>}}'
 ```
@@ -31,15 +32,15 @@ curl -sS -X POST "${SUPPORT_3D_API_URL:-http://localhost:5060}/v1/models" \
 4. Download the files into the current directory. The `files` values are paths on the same base URL.
 
 ```bash
-curl -sS -o "<type>.step" "${SUPPORT_3D_API_URL:-http://localhost:5060}<files[assembly.step]>"
-curl -sS -o "<type>_iso.png" "${SUPPORT_3D_API_URL:-http://localhost:5060}<files[view_iso.png]>"
+curl -sS -o "<type>.step" "${SUPPORT_3D_API_URL:-http://2PMAI.seonghwa.co.kr:5060}<files[assembly.step]>"
+curl -sS -o "<type>_iso.png" "${SUPPORT_3D_API_URL:-http://2PMAI.seonghwa.co.kr:5060}<files[view_iso.png]>"
 ```
 
 5. On an error, show `detail` as it is. Do not retry with values you guessed.
    - 404: the ITEM was not found. Offer `candidates` when there are any.
    - 422: an input name is not editable (offer `editable`), the dimension checks refused a value, or the type has no 3D model.
    - 500: the model build failed.
-   - Connection refused: tell the user to start support-3d-modeling-api or to set `SUPPORT_3D_API_URL`. The backend repository's `support-3d-modeling-api/README.md` explains how to run it.
+   - Connection refused: tell the user to check that they are on the company network and that support-3d-modeling-api is running on the company server. The backend repository's `support-3d-modeling-api/README.md` explains how to run it.
 
 ## Answer format
 

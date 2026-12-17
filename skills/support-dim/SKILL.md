@@ -10,7 +10,8 @@ Take every value, label, formula, and drawing from the API response. Never fill 
 
 ## API
 
-- Base URL: `${SUPPORT_DIM_API_URL:-http://localhost:5050}`. Set `SUPPORT_DIM_API_URL` to the server that runs support-dim-api.
+- Base URL: `${SUPPORT_DIM_API_URL:-http://2PMAI.seonghwa.co.kr:5050}`. This is the company server, reachable only from the company network.
+- To use a server you run yourself, set `SUPPORT_DIM_API_URL=http://localhost:5050`.
 - Every endpoint is a GET request. Responses are JSON except the PDF.
 - Encode spaces in a path as `%20` (`HSL%20M10/20`). A `/` inside a key needs no encoding.
 
@@ -26,7 +27,7 @@ Take every value, label, formula, and drawing from the API response. Never fill 
 | `/health` | Server state. `catalog` is `ready`, `loading`, or `error`. |
 
 ```bash
-curl -sS "${SUPPORT_DIM_API_URL:-http://localhost:5050}/v1/dimensions/TB-M24"
+curl -sS "${SUPPORT_DIM_API_URL:-http://2PMAI.seonghwa.co.kr:5050}/v1/dimensions/TB-M24"
 ```
 
 ## Procedure
@@ -40,14 +41,14 @@ curl -sS "${SUPPORT_DIM_API_URL:-http://localhost:5050}/v1/dimensions/TB-M24"
 4. When the user asks for the drawing, download the PDF into the current directory:
 
 ```bash
-curl -sS -o "<id>.pdf" "${SUPPORT_DIM_API_URL:-http://localhost:5050}/v1/drawings/<id>/pdf"
+curl -sS -o "<id>.pdf" "${SUPPORT_DIM_API_URL:-http://2PMAI.seonghwa.co.kr:5050}/v1/drawings/<id>/pdf"
 ```
 
 5. On an error, show `detail` as it is.
    - 404: the table, row, column, or drawing does not exist. Try `/v1/types` or `/v1/tables` to find the right name, and say what you searched.
    - 409: the server cannot read or calculate its DB. Report `detail` and stop.
    - A slow first answer or `catalog: loading` on `/health`: the server is still calculating (20 to 90 seconds after start). Wait and retry once.
-   - Connection refused: tell the user to start support-dim-api or to set `SUPPORT_DIM_API_URL`. The backend repository's `support-dim-api/README.md` explains how to run it.
+   - Connection refused: tell the user to check that they are on the company network and that support-dim-api is running on the company server. The backend repository's `support-dim-api/README.md` explains how to run it.
 
 ## Answer format
 
