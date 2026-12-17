@@ -1,0 +1,14 @@
+{
+  "name": "support-stack",
+  "description": "Seonghwa R&D Center pipe support plugins for Claude Code.",
+  "owner": {
+    "name": "Seonghwa-RnD-Center"
+  },
+  "plugins": [
+    {
+      "name": "support-stack",
+      "source": "./",
+      "description": "Seonghwa R&D Center pipe support skills for Claude."
+    }
+  ]
+}

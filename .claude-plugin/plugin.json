@@ -1,0 +1,14 @@
+{
+  "name": "support-stack",
+  "version": "0.1.0",
+  "description": "Seonghwa R&D Center pipe support skills for Claude.",
+  "author": {
+    "name": "Seonghwa-RnD-Center"
+  },
+  "homepage": "https://github.com/Seonghwa-RnD-Center/support-stack",
+  "repository": "https://github.com/Seonghwa-RnD-Center/support-stack",
+  "keywords": [
+    "pipe-support",
+    "support-catalog"
+  ]
+}
