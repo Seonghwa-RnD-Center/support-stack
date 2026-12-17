@@ -1,7 +1,7 @@
 {
   "name": "support-stack",
-  "version": "0.1.0",
-  "description": "Seonghwa R&D Center pipe support skills for Claude.",
+  "version": "0.2.0",
+  "description": "Seonghwa R&D Center pipe support skills for Claude. Builds clamp 3D models (STEP) from plain sentences through the support 3D modeling API (clamps only for now).",
   "author": {
     "name": "Seonghwa-RnD-Center"
   },
@@ -9,6 +9,9 @@
   "repository": "https://github.com/Seonghwa-RnD-Center/support-stack",
   "keywords": [
     "pipe-support",
-    "support-catalog"
+    "support-catalog",
+    "clamp",
+    "3d-model",
+    "step"
   ]
 }
